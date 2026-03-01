@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streamflix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo">STREAMFLIX</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#">Movies</a></li>
+    <li><a href="#">TV Shows</a></li>
+    <li><a href="#">New & Popular</a></li>
+    <li><a href="#">My List</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-bar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search titles..." id="searchInput">
+    </div>
+    <div class="avatar">U</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔴 Now Streaming</div>
+    <h1 id="heroTitle">THE LAST<br><span>HORIZON</span></h1>
+    <p id="heroDesc">In a world ravaged by climate collapse, a lone scientist races across dying continents to deliver humanity's final hope — a serum that could restore the Earth, or end it forever.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showToast('▶ Now playing...')">
+        ▶ Play Now
+      </button>
+      <button class="row-btn left" onclick="scrollRow('action-row', -600)">‹</button>
+      <button class="btn-secondary" id="heroInfoBtn">
+        ℹ More Info
+      </button>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="value">10K+</div>
+      <div class="label">Titles</div>
+    </div>
+    <div class="meta-item">
+      <div class="value">4K</div>
+      <div class="label">Ultra HD</div>
+    </div>
+    <div class="meta-item">
+      <div class="value">200+</div>
+      <div class="label">Countries</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories" id="categories">
+  <div class="category-chip active" onclick="filterCategory(this, 'all')">All</div>
+  <div class="category-chip" onclick="filterCategory(this, 'action')">Action</div>
+  <div class="category-chip" onclick="filterCategory(this, 'drama')">Drama</div>
+  <div class="category-chip" onclick="filterCategory(this, 'comedy')">Comedy</div>
+  <div class="category-chip" onclick="filterCategory(this, 'sci-fi')">Sci-Fi</div>
+  <div class="category-chip" onclick="filterCategory(this, 'thriller')">Thriller</div>
+  <div class="category-chip" onclick="filterCategory(this, 'horror')">Horror</div>
+  <div class="category-chip" onclick="filterCategory(this, 'romance')">Romance</div>
+  <div class="category-chip" onclick="filterCategory(this, 'documentary')">Documentary</div>
+</div>
+
+<main id="main">
+
+  <!-- CONTINUE WATCHING -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Continue Watching</div>
+      <a href="#" class="see-all">Manage List ›</a>
+    </div>
+    <div class="row-container">
+      <button class="row-btn left" onclick="scrollRow('continue', -600)">‹</button>
+      <div class="row" id="continue"></div>
+      <button class="row-btn right" onclick="scrollRow('continue', 600)">›</button>
+    </div>
+  </div>
+
+  <!-- TRENDING NOW -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Trending Now</div>
+      <a href="#" class="see-all">See All ›</a>
+    </div>
+    <div class="row-container">
+      <button class="row-btn left" onclick="scrollRow('trending', -600)">‹</button>
+      <div class="row" id="trending"></div>
+      <button class="row-btn right" onclick="scrollRow('trending', 600)">›</button>
+    </div>
+  </div>
+
+  <!-- TOP 10 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Top 10 This Week</div>
+      <a href="#" class="see-all">See All ›</a>
+    </div>
+    <div class="row-container">
+      <button class="row-btn left" onclick="scrollRow('top10', -600)">‹</button>
+      <div class="row" id="top10"></div>
+      <button class="row-btn right" onclick="scrollRow('top10', 600)">›</button>
+    </div>
+  </div>
+
+  <!-- NEW RELEASES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">New Releases</div>
+      <a href="#" class="see-all">See All ›</a>
+    </div>
+    <div class="row-container">
+      <button class="row-btn left" onclick="scrollRow('new', -600)">‹</button>
+      <div class="row" id="new"></div>
+      <button class="row-btn right" onclick="scrollRow('new', 600)">›</button>
+    </div>
+  </div>
+
+  <!-- ACTION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Action & Adventure</div>
+      <a href="#" class="see-all">See All ›</a>
+    </div>
+    <div class="row-container">
+      <button class="row-btn left" onclick="scrollRow('action', -600)">‹</button>
+      <div class="row" id="action-row"></div>
+      <button class="row-btn right" onclick="scrollRow('action-row', 600)">›</button>
+    </div>
+  </div>
+
+  <!-- SCI-FI -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Sci-Fi & Fantasy</div>
+      <a href="#" class="see-all">See All ›</a>
+    </div>
+    <div class="row-container">
+      <button class="row-btn left" onclick="scrollRow('scifi', -600)">‹</button>
+      <div class="row" id="scifi"></div>
+      <button class="row-btn right" onclick="scrollRow('scifi', 600)">›</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">STREAMFLIX</div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Newsroom</a>
+      <a href="#">Investor Relations</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Account</a>
+      <a href="#">Media Center</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Preferences</a>
+      <a href="#">Corporate Info</a>
+    </div>
+    <div class="footer-col">
+      <h4>Features</h4>
+      <a href="#">Speed Test</a>
+      <a href="#">Originals</a>
+      <a href="#">Gift Cards</a>
+      <a href="#">Student Discount</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Streamflix, Inc. All rights reserved.</span>
+    <span>Built with ♥ | A TMDB-powered clone</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-hero">
+      <div class="modal-hero-bg" id="modalBg"></div>
+      <div class="modal-hero-grad"></div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <!-- FIX: Added missing #modalTrailer element -->
+    <div id="modalTrailer"></div>
+    <div class="modal-body">
+      <h2 class="modal-title" id="modalTitle">Title</h2>
+      <div class="modal-tags" id="modalTags"></div>
+      <p class="modal-desc" id="modalDesc">Description</p>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="showToast('▶ Now playing...')">▶ Play</button>
+        <button class="btn-secondary" onclick="addToList()">+ My List</button>
+        <button class="btn-secondary" onclick="showToast('👍 Liked!')">👍</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
